@@ -1,3 +1,5 @@
+let mapleader=","
+
 "Turns on syntax highlighting"
 syntax on
 
@@ -21,7 +23,6 @@ set cursorline
 set cursorcolumn
 set t_Co=256 "Sets terminal to use 256 colors"
 nnoremap <leader>, ,
-let mapleader=","
 set pastetoggle=<leader>p
 set wrap
 
@@ -72,8 +73,23 @@ let @t = '^ithis.jjywA = ;jjP'
 
 " Copies the currently selected (highlighted) text to the system clipboard.
 " Use: select in visual mode, then press @c.
-" Neovim chooses the clipboard tool itself (wl-copy, else xclip); see :checkhealth provider
-let @c = '"+y' . "\<CR>"
+"
+" "+y goes through the editor's own clipboard provider, which already picks
+" the right tool per OS: pbcopy on macOS, wl-copy or xclip on Linux.
+if has('clipboard')
+  let @c = '"+y' . "\<CR>"
+elseif executable('pbcopy')
+  let @c = ':w !pbcopy' . "\<CR>"
+elseif executable('wl-copy')
+  let @c = ':w !wl-copy' . "\<CR>"
+elseif executable('xclip')
+  let @c = ':w !xclip -selection clipboard -i' . "\<CR>"
+endif
+
+" Same thing as @c, but as a mapping: select text, then press <Leader>y (",").
+" Visual-mode only, so it leaves the normal-mode <Leader>c cursorline toggle
+" (see below) completely alone.
+xnoremap <silent> <Leader>y "+y
 
 " Opens my vimrc for editing.
 let @e = ':tabnew ~/.vimrc'

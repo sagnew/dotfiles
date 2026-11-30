@@ -111,7 +111,10 @@ fi
 
 # ----------- NON OMZ STUFF -----------
 export PATH=$PATH:/usr/local/bin/
-export PATH=$PATH:/Applications/Postgres.app/Contents/Versions/15/bin/
+# macOS only: Postgres.app does not exist on Linux
+if [[ "$OSTYPE" == darwin* ]]; then
+  export PATH=$PATH:/Applications/Postgres.app/Contents/Versions/15/bin/
+fi
 
 # set -o vi
 bindkey -v
@@ -144,7 +147,10 @@ alias ...='cd ../../'
 alias cl='clear'
 alias qfind="find . -name " # I hate the find command
 alias myip='curl ip.appspot.com' # Public facing IP Address
-alias fixbrew='sudo chown -R `whoami`:admin'
+# macOS only: Homebrew ownership fix (there is no 'admin' group on Linux)
+if [[ "$OSTYPE" == darwin* ]]; then
+  alias fixbrew='sudo chown -R `whoami`:admin'
+fi
 alias vimrc='vi ~/.vimrc'
 alias zshrc='vi ~/.zshrc'
 

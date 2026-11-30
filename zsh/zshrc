@@ -158,5 +158,10 @@ mans () {
 # Fix tmux colors
 alias tmux="TERM=screen-256color-bce tmux"
 
-alias load_nvm=". ~/.nvm/nvm.sh"
 alias kill_calls="workon kill_calls; python ~/Test/http/kill_calls.py; deactivate"
+
+# nvm
+export PATH=/home/sam/.opencode/bin:$PATH
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion

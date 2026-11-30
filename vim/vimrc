@@ -70,8 +70,10 @@ inoremap {;<CR> {<CR>};<ESC>O
 " Changes 'varName' to 'this.varName = varName;' from beginning of variable.
 let @t = '^ithis.jjywA = ;jjP'
 
-" Copies the currently selected text to the system clipboard (OSX)
-let @c = ':w !pbcopy'
+" Copies the currently selected (highlighted) text to the system clipboard.
+" Use: select in visual mode, then press @c.
+" Neovim chooses the clipboard tool itself (wl-copy, else xclip); see :checkhealth provider
+let @c = '"+y' . "\<CR>"
 
 " Opens my vimrc for editing.
 let @e = ':tabnew ~/.vimrc'

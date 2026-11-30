@@ -23,7 +23,35 @@ set cursorline
 set cursorcolumn
 set t_Co=256 "Sets terminal to use 256 colors"
 nnoremap <leader>, ,
-set pastetoggle=<leader>p
+
+" ,p toggles paste mode from normal *and* insert mode. It deliberately does
+" not use the real 'paste' option: 'paste' disables insert-mode mappings, so
+" you could never turn it off again without leaving insert mode.
+" The colourcolumn at col 1 is the "paste mode is ON" marker -- a message can't
+" be used for that because echo/nvim_echo are wiped on returning to insert mode.
+function! PasteToggle() abort
+  if get(g:, 'paste_emul', 0)
+    let &autoindent  = g:paste_save.ai
+    let &smartindent = g:paste_save.si
+    let &cindent     = g:paste_save.ci
+    let &copyindent  = g:paste_save.cop
+    let &textwidth   = g:paste_save.tw
+    let &colorcolumn = g:paste_save.cc
+    unlet g:paste_save
+    let g:paste_emul = 0
+    echo 'paste off'
+  else
+    let g:paste_save = { 'ai': &autoindent, 'si': &smartindent, 'ci': &cindent, 'cop': &copyindent, 'tw': &textwidth, 'cc': &colorcolumn }
+    set noautoindent nosmartindent nocindent nocopyindent
+    let &textwidth = 0
+    let &colorcolumn = 1
+    let g:paste_emul = 1
+    echo 'paste on'
+  endif
+endfunction
+
+nnoremap <silent> <Leader>p :call PasteToggle()<CR>
+inoremap <silent> <Leader>p <C-o>:call PasteToggle()<CR>
 set wrap
 
 "Key mappings"

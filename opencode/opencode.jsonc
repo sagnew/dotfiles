@@ -1,0 +1,23 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "otari/qwen-local",
+  "providers": {
+    "otari": {
+      "name": "Otari",
+      // The key lives in a file that stays out of this repo. Create the file with:
+      //   umask 077 && printf '%s' 'tk-...' > ~/.config/opencode/secrets/otari-key
+      "env": ["OTARI_API_KEY"], // fallback used when the key file is missing or empty
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://donatello.tail5364e4.ts.net/api/v1",
+        "apiKey": "{file:~/.config/opencode/secrets/otari-key}"
+      },
+      "models": {
+        "qwen-local": {
+          "name": "Qwen3.8 Flash Next FP4 Local",
+          "modelID": "my-vllm:nvidia/Qwen3.8-Flash-Next-FP4-Local"
+        }
+      }
+    }
+  }
+}

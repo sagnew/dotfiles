@@ -1,0 +1,8 @@
+# OpenCode credentials are read from ~/.config/opencode/secrets/ via {file:...}
+# and must never be committed.
+opencode/secrets/
+*.key
+
+# OpenCode installs plugin dependencies into its config dir; ignore these too if
+# the directory is ever materialised inside the repo.
+node_modules/

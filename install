@@ -10,6 +10,21 @@ ln -fs "${HOME}/Code/dotfiles/zsh/zshrc"         "${HOME}/.zshrc"
 ln -fs "${HOME}/Code/dotfiles/bash/inputrc"         "${HOME}/.inputrc"
 ln -fs "${HOME}/Code/dotfiles/tmux/tmuxconf"         "${HOME}/.tmux.conf"
 
+# OpenCode config. Secrets stay out of the repo: opencode reads the model API key
+# from a file under ~/.config/opencode/secrets/ via {file:...} in opencode.jsonc.
+mkdir -p "${HOME}/.config/opencode"
+ln -fs "${HOME}/Code/dotfiles/opencode/opencode.jsonc" "${HOME}/.config/opencode/opencode.jsonc"
+ln -fs "${HOME}/Code/dotfiles/opencode/cli.json"       "${HOME}/.config/opencode/cli.json"
+ln -fs "${HOME}/Code/dotfiles/opencode/tui.json"       "${HOME}/.config/opencode/tui.json"
+
+# Warn rather than fail, so the rest of install still runs. A missing key file
+# otherwise shows up as "Missing Otari-Key, Authorization, or x-api-key header"
+# at the first prompt, unless OTARI_API_KEY happens to be in the environment.
+if [ ! -s "${HOME}/.config/opencode/secrets/otari-key" ]; then
+  echo "WARN: ${HOME}/.config/opencode/secrets/otari-key is missing or empty" >&2
+  echo "      umask 077 && printf '%s' '<your Otari key>' > ~/.config/opencode/secrets/otari-key" >&2
+fi
+
 mkdir -p "${HOME}/.vim/bundle"
 git clone git@github.com:gmarik/vundle.git "${HOME}/.vim/bundle/vundle"
 

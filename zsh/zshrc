@@ -129,9 +129,6 @@ alias l='ls -CF'
 # Python 3
 alias py3='python3'
 
-# Use IPython in virtual envs correctly
-alias ipy="python -c 'import IPython; IPython.terminal.ipapp.launch_new_instance()'"
-
 #Virtualenv wrapper
 export WORKON_HOME=~/Envs
 export VIRTUALENVWRAPPER_PYTHON=/usr/bin/python3
@@ -146,7 +143,6 @@ alias ..='cd ../'
 alias ...='cd ../../'
 alias cl='clear'
 alias qfind="find . -name " # I hate the find command
-alias myip='curl ip.appspot.com' # Public facing IP Address
 # macOS only: Homebrew ownership fix (there is no 'admin' group on Linux)
 if [[ "$OSTYPE" == darwin* ]]; then
   alias fixbrew='sudo chown -R `whoami`:admin'
@@ -163,8 +159,6 @@ mans () {
 
 # Fix tmux colors
 alias tmux="TERM=screen-256color-bce tmux"
-
-alias kill_calls="workon kill_calls; python ~/Test/http/kill_calls.py; deactivate"
 
 # nvm
 export PATH="$HOME/.opencode/bin:$PATH"

@@ -1,0 +1,37 @@
+# Global git excludes. The install script links this to ~/.gitignore_global, and
+# git/gitconfig points core.excludesfile at it.
+#
+# Be conservative about what you add here: every pattern silently hides files
+# from `git status` in every repository on the machine. Formats that legitimately
+# show up as repo content (*.sql, *.log, *.sqlite, *.tar, *.gz, *.zip) were
+# dropped from this list on purpose -- ignore those per-project instead.
+
+# Compiled source #
+###################
+*.com
+*.class
+*.dll
+*.exe
+*.o
+*.so
+*.pyc
+
+# Binaries and packages #
+#########################
+# Archives that contain source belong in a project's own .gitignore.
+*.7z
+*.dmg
+*.iso
+*.jar
+*.rar
+
+# OS generated files #
+######################
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+ehthumbs.db
+Thumbs.db

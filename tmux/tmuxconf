@@ -13,7 +13,3 @@ set -g base-index 1
 
 # colors
 set -g default-terminal "screen-256color"
-
-# unicode
-set -g utf8 on
-set -g status-utf8 on

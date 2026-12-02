@@ -64,7 +64,16 @@ nnoremap k gk
 nnoremap <leader>t :tabnew<space>
 nnoremap <leader>; ;
 map ; :
-map <C-]> :YcmCompleter GoToImprecise<CR>
+
+" Only wire <C-]> to YCM if the plugin is actually installed (see the commented-out
+" Plugin line below). Deferred to VimEnter because plugins aren't loaded yet when
+" this file runs, so a plain `if exists(...)` here would always be false.
+function! s:YcmMaps() abort
+  if exists(':YcmCompleter')
+    map <C-]> :YcmCompleter GoToImprecise<CR>
+  endif
+endfunction
+autocmd VimEnter * call s:YcmMaps()
 
 "Search settings"
 set hlsearch "Highlights search terms"

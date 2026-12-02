@@ -1,6 +1,6 @@
 
 [core]
-	excludesfile = /home/sam/.gitignore_global
+	excludesfile = ~/.gitignore_global
 [user]
 	name = Sam Agnew
 	email = sagnew92@gmail.com

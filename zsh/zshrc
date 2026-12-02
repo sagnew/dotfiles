@@ -135,7 +135,7 @@ alias ipy="python -c 'import IPython; IPython.terminal.ipapp.launch_new_instance
 #Virtualenv wrapper
 export WORKON_HOME=~/Envs
 export VIRTUALENVWRAPPER_PYTHON=/usr/bin/python3
-source /home/sam/.local/bin/virtualenvwrapper.sh
+[ -s "$HOME/.local/bin/virtualenvwrapper.sh" ] && source "$HOME/.local/bin/virtualenvwrapper.sh"
 
 # Add an "alert" alias for long running commands.  Use like so:
 #   sleep 10; alert
@@ -167,7 +167,7 @@ alias tmux="TERM=screen-256color-bce tmux"
 alias kill_calls="workon kill_calls; python ~/Test/http/kill_calls.py; deactivate"
 
 # nvm
-export PATH=/home/sam/.opencode/bin:$PATH
+export PATH="$HOME/.opencode/bin:$PATH"
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion

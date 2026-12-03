@@ -16,7 +16,8 @@
         "qwen-local": {
           "name": "Qwen3.8 Flash Next FP4 Local",
           "modelID": "my-vllm:nvidia/Qwen3.8-Flash-Next-FP4-Local",
-          "modalities": { "input": ["text", "image"], "output": ["text"] }
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 262144, "output": 8192 }
         }
       }
     }

@@ -1,25 +1,39 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
-cd "${HOME}"
+# Resolve this script's own directory so the repo works from any checkout path.
+repo="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
+# link <repo-relative-source> <target>
+# Refuses to link a missing source.
+link() {
+  local src="${repo}/$1" dst="$2"
+  if [ ! -f "${src}" ]; then
+    echo "ERROR: ${src} is missing -- renamed or deleted?" >&2
+    return 1
+  fi
+  ln -fs "${src}" "${dst}"
+}
 
 # Link in files, replacing whatever's already there.
-ln -fs "${HOME}/Code/dotfiles/git/gitconfig"     "${HOME}/.gitconfig"
-ln -fs "${HOME}/Code/dotfiles/git/gitignore_global"     "${HOME}/.gitignore_global"
-ln -fs "${HOME}/Code/dotfiles/vim/vimrc"         "${HOME}/.vimrc"
-ln -fs "${HOME}/Code/dotfiles/zsh/zshrc"         "${HOME}/.zshrc"
-ln -fs "${HOME}/Code/dotfiles/bash/inputrc"         "${HOME}/.inputrc"
-ln -fs "${HOME}/Code/dotfiles/tmux/tmuxconf"         "${HOME}/.tmux.conf"
+link git/gitconfig           "${HOME}/.gitconfig"
+link git/gitignore_global    "${HOME}/.gitignore_global"
+link vim/vimrc               "${HOME}/.vimrc"
+link zsh/zshrc               "${HOME}/.zshrc"
+link bash/inputrc            "${HOME}/.inputrc"
+link tmux/tmuxconf           "${HOME}/.tmux.conf"
 
 # OpenCode config. Secrets stay out of the repo: opencode reads the model API key
 # from a file under ~/.config/opencode/secrets/ via {file:...} in opencode.jsonc.
 mkdir -p "${HOME}/.config/opencode"
-ln -fs "${HOME}/Code/dotfiles/opencode/opencode.jsonc" "${HOME}/.config/opencode/opencode.jsonc"
-ln -fs "${HOME}/Code/dotfiles/opencode/cli.json"       "${HOME}/.config/opencode/cli.json"
-ln -fs "${HOME}/Code/dotfiles/opencode/tui.json"       "${HOME}/.config/opencode/tui.json"
+link opencode/opencode.jsonc "${HOME}/.config/opencode/opencode.jsonc"
+link opencode/cli.json       "${HOME}/.config/opencode/cli.json"
 
-# Warn rather than fail, so the rest of install still runs. A missing key file
-# otherwise shows up as "Missing Otari-Key, Authorization, or x-api-key header"
-# at the first prompt, unless OTARI_API_KEY happens to be in the environment.
+# Create the secrets dir up front
+mkdir -p "${HOME}/.config/opencode/secrets"
+chmod 700 "${HOME}/.config/opencode/secrets"
+
+# Warn rather than fail, so the rest of install still runs.
 if [ ! -s "${HOME}/.config/opencode/secrets/otari-key" ]; then
   echo "WARN: ${HOME}/.config/opencode/secrets/otari-key is missing or empty" >&2
   echo "      umask 077 && printf '%s' '<your Otari key>' > ~/.config/opencode/secrets/otari-key" >&2

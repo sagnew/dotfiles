@@ -18,6 +18,7 @@ set shiftwidth=4 "Sets auto-indent size"
 set autoindent "Turns on auto-indenting"
 set copyindent "Copy the previous indentation on autoindenting"
 set smartindent "Remembers previous indent when creating new lines"
+set wrap
 
 set cursorline
 set cursorcolumn
@@ -52,7 +53,6 @@ endfunction
 
 nnoremap <silent> <Leader>p :call PasteToggle()<CR>
 inoremap <silent> <Leader>p <C-o>:call PasteToggle()<CR>
-set wrap
 
 "Key mappings"
 inoremap jj <Esc>`^
@@ -222,4 +222,3 @@ set background=dark
 colorscheme everforest
 " uncomment this line depending on terminal colors
 " let g:solarized_termcolors=256
-set nowrap

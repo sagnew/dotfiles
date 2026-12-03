@@ -147,26 +147,21 @@ filetype off                   " required!
     endif
     set rtp+=~/.vim/bundle/vundle/
     call vundle#rc()
-    Plugin 'gmarik/vundle'
     "Add bundles here
 
     " let Vundle manage Vundle
     Plugin 'VundleVim/Vundle.vim'
     " Awesome syntax checking
-    Plugin 'Syntastic'
+    Plugin 'vim-syntastic/syntastic'
     " Cool colorschemes
     Plugin 'altercation/vim-colors-solarized'
     Plugin 'sainnhe/everforest'
     " Gnarly git stuff
     " Plugin 'https://github.com/tpope/vim-fugitive'
-    " coffee script plugin
-    Plugin 'kchmck/vim-coffee-script'
     " Better file browser
-    Plugin 'scrooloose/nerdtree'
+    Plugin 'preservim/nerdtree'
     " Automatically sort python imports
     " Plugin 'fisadev/vim-isort'
-    " XML/HTML tags navigation
-    Plugin 'matchit.zip'
     " Yank history navigation
     Plugin 'YankRing.vim'
     " Syntax/style wrapper for python
@@ -174,9 +169,7 @@ filetype off                   " required!
     " Awesome html/web plugin
     Plugin 'mattn/emmet-vim'
     " Much better status/tabline
-    Plugin 'bling/vim-airline'
-    " Syntax highlighting for Swift
-    Plugin 'keith/swift.vim'
+    Plugin 'vim-airline/vim-airline'
     " Syntax highlighting for typescript
     Plugin 'leafgarland/typescript-vim'
     " Multiple cursors
@@ -195,6 +188,9 @@ filetype off                   " required!
         :PluginInstall
     endif
 " Setting up Vundle - the vim plugin bundler end
+
+" Ships with Vim 9; replaces the old matchit.zip plugin.
+packadd! matchit
 
 " Airline settings
 let g:airline#extensions#tabline#enabled = 1

@@ -95,8 +95,6 @@ au FileType make setlocal noexpandtab
 autocmd BufWritePre * :%s/\s\+$//e
 
 "Auto close brackets""
-inoremap " ""<left>
-inoremap ' ''<left>
 inoremap ( ()<left>
 inoremap [ []<left>
 inoremap { {}<left>
@@ -157,7 +155,7 @@ filetype off                   " required!
     Plugin 'altercation/vim-colors-solarized'
     Plugin 'sainnhe/everforest'
     " Gnarly git stuff
-    " Plugin 'https://github.com/tpope/vim-fugitive'
+    Plugin 'https://github.com/tpope/vim-fugitive'
     " Better file browser
     Plugin 'preservim/nerdtree'
     " Automatically sort python imports

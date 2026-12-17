@@ -4,3 +4,5 @@
 [user]
 	name = Sam Agnew
 	email = sagnew92@gmail.com
+[diff]
+	tool = vimdiff

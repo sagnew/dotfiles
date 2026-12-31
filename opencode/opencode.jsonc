@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "otari/qwen-local",
+  "model": "otari/qwen4-uc",
   "providers": {
     "otari": {
       "name": "Otari",

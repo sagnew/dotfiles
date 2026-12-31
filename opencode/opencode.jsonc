@@ -18,6 +18,12 @@
           "modelID": "my-vllm:nvidia/Qwen3.8-Flash-Next-FP4-Local",
           "modalities": { "input": ["text", "image"], "output": ["text"] },
           "limit": { "context": 262144, "output": 8192 }
+        },
+        "qwen4-uc": {
+          "name": "Qwen4 35B A3B Abliterated NVFP4",
+          "modelID": "my-vllm-q4:qwen4-35b-uc",
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 262144, "output": 8192 }
         }
       }
     }

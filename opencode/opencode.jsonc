@@ -23,7 +23,7 @@
           "name": "Qwen4 35B A3B Abliterated NVFP4",
           "modelID": "my-vllm-q4:qwen4-35b-uc",
           "modalities": { "input": ["text", "image"], "output": ["text"] },
-          "limit": { "context": 262144, "output": 8192 }
+          "limit": { "context": 1048576, "output": 8192 }
         }
       }
     }
